@@ -1,10 +1,16 @@
-const getComputerChoice(max) {
-    return Math.floor(Math.random() * max)
-    if (return === 0) {
+const getComputerChoice (max) {
+
+    const choice = Math.floor(Math.random() * max);
+
+    if (choice=== 0) {
         console.log('Rock');
-    } else if (return === 1) {
+    } else if (choice === 1) {
         console.log('Paper');
     } else {
     console.log('Scissors');
     }
+};
+
+const getHumanChoice() {
+
 }
