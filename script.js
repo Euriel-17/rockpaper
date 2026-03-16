@@ -11,15 +11,6 @@ const getComputerChoice = (max) =>{
     }
 };
 
-
-
- const getHumanChoice = () =>{
-    let humanChoice = prompt('Choose either rock, paper or scissors: ').toLowerCase();
-    return humanChoice;
-}
-
-function playGame() {
-
 let humanScore = 0
 let computerScore = 0
 
@@ -33,19 +24,41 @@ function playRound(humanChoice, computerChoice) {
         console.log('You lose! ' + computerChoice + ' beats ' + humanChoice)
         computerScore++
     }
+
+    if (humanScore === 5) {
+    console.log('You win!')
+} else if (computerScore ===5) {
+    console.log('You lose!!')
+}
+
+console.log('Final score -You: ' + humanScore + ' Computer: ' + computerScore + ' computerScore');
+
     }
 
-for (let i = 0; i < 5; i++) {
-        const humanSelection = getHumanChoice();
-        const computerSelection = getComputerChoice(3);
-        playRound(humanSelection, computerSelection);
-}
-    console.log('Final score -You: ' + humanScore + ' Computer: ' + computerScore + ' computerScore');
-    if (humanScore > computerScore) {
-        console.log('You win the game!!')
-    } else {
-        console.log('You lose the game!!')
-    }
-}
-playGame()
+const rock = document.querySelector('#rock')
+rock.addEventListener('click', () => {
+   let humanChoice = 'rock'
+    playRound(humanChoice, getComputerChoice(3))
+})
 
+const paper = document.querySelector('#paper')
+paper.addEventListener('click', () => {
+   let humanChoice = 'paper'
+    playRound(humanChoice, getComputerChoice(3))
+})
+
+const scissors = document.querySelector('#scissors')
+scissors.addEventListener('click', () => {
+   let humanChoice = 'scissors'
+    playRound(humanChoice, getComputerChoice(3))
+})
+
+
+
+
+
+
+
+       
+
+    
